@@ -1,0 +1,49 @@
+[
+  {
+    "name": "room cards",
+    "detail": {
+      "count": 3,
+      "tables": 0,
+      "activeColor": "rgb(179, 18, 27)"
+    }
+  },
+  {
+    "name": "all three room buttons",
+    "detail": "Selected correct room; B also preserved selected date"
+  },
+  {
+    "name": "dismiss cancellation",
+    "detail": "Booking unchanged"
+  },
+  {
+    "name": "cancel + reload",
+    "detail": {
+      "retained": 1,
+      "expected": "cancelled card preserved"
+    }
+  },
+  {
+    "name": "existing booking form",
+    "detail": "Rebook cancelled slot succeeded"
+  },
+  {
+    "name": "conflict",
+    "detail": "Vietnamese conflict message"
+  },
+  {
+    "name": "new booking reload",
+    "detail": "Persisted"
+  },
+  {
+    "name": "mobile",
+    "detail": "No horizontal overflow at 390px"
+  },
+  {
+    "name": "retry",
+    "detail": "Recovered after network failure"
+  },
+  {
+    "name": "browser JS errors",
+    "detail": []
+  }
+]
