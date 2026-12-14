@@ -1,2 +1,33 @@
-body { font-family: system-ui, sans-serif; margin: 24px; }
-label { display: block; margin-bottom: 8px; }
+:root {font-family: system-ui, sans-serif; color: #0b1a2e; background: #f7f9fb; font-synthesis: none;}
+* {box-sizing: border-box;}
+body {margin: 0;}
+header {display: flex; align-items: center; gap: 60px; padding: 20px 40px; background: white; border-bottom: 1px solid #dce3ec;}
+.brand {font-size: 20px; font-weight: 700; color: #b3121b; white-space: nowrap;}
+nav {display: flex; gap: 36px;}
+button,input,select {font: inherit;}
+button {cursor: pointer; border: 1px solid #b3121b; color: #b3121b; border-radius: 8px; background: white; padding: 10px 17px; font-weight: 600;}
+button:disabled {opacity: .6; cursor: wait;}
+button:focus-visible,input:focus-visible,select:focus-visible {outline: 3px solid #e5a0a5; outline-offset: 3px;}
+nav button {padding: 0 0 3px; border: 0; border-radius: 0; font-weight: 400; color: #0b1a2e; font-size: 18px; border-bottom: 2px solid transparent;}
+nav button.selected {color: #b3121b; border-bottom-color: #b3121b;}
+main {padding: 32px 40px; max-width: 1440px; margin: auto;}
+h1 {font-size: 32px; margin: 0 0 20px;}
+h2 {font-size: 20px; margin: 4px 0 10px;}
+.cards {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px;}
+article,form {background: white; border: 1px solid #dce3ec; border-radius: 12px; padding: 24px 20px;}
+article p {margin: 9px 0; overflow-wrap: anywhere;}
+article h2 {overflow-wrap: anywhere;}
+.primary {background: #b3121b; color: white;}
+article .primary {margin-top: 6px;}
+.badge {display: table; background: #dcfce7; color: #236747; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin: 8px 0 12px;}
+.badge.cancelled {background: #e2e8f0; color: #526478;}
+.date-picker {display: inline-flex; gap: 8px; align-items: center; margin-bottom: 18px; border: 1px solid #cad5e3; padding: 8px 12px; border-radius: 8px; background: white;}
+.date-picker input {border: 0; padding: 0; width: 24px; color: transparent;}
+form {max-width: 540px;}
+form label {display: block; margin-bottom: 16px; font-weight: 500;}
+form input,form select {display: block; width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cad5e3; border-radius: 6px; background: white; color: inherit;}
+small {font-size: 12px; font-weight: 400;}
+.time-fields {display: flex; gap: 20px;}
+.time-fields label {flex: 1;}
+@media(max-width: 850px) {header {gap: 24px; flex-wrap: wrap;} .cards {grid-template-columns: repeat(2,minmax(0,1fr));}}
+@media(max-width: 560px) {header {padding: 20px;} nav {gap: 22px;} nav button {font-size: 16px;} main {padding: 26px 20px;} .cards {grid-template-columns: 1fr;} h1 {font-size: 28px;}}
