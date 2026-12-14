@@ -1,10 +1,11 @@
+import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import BookingForm from './BookingForm.jsx';
 import './styles.css';
-
-createRoot(document.getElementById('root')).render(
-  <main>
-    <h1>Đặt phòng họp</h1>
-    <BookingForm />
-  </main>,
-);
+function App() {
+ const [page,setPage]=useState('rooms'), [rooms,setRooms]=useState([]), [selected,setSelected]=useState('1'), [bookings,setBookings]=useState([]), [loading,setLoading]=useState(true), [error,setError]=useState(''), [pending,setPending]=useState(null), [refresh,setRefresh]=useState(0);
+ useEffect(()=>{let active=true; setLoading(true); setError(''); fetch(page==='rooms'?'/api/rooms':'/api/bookings?owner=Nam').then(async r=>{if(!r.ok)throw Error('Không thể tải dữ liệu.');return r.json();}).then(data=>{if(active)page==='rooms'?setRooms(data):setBookings(data);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[page,refresh]);
+ async function cancel(b){if(!window.confirm(`Hủy lịch “${b.title}”?`))return;setPending(b.id);setError('');try{const r=await fetch(`/api/bookings/${b.id}?owner=Nam`,{method:'DELETE'});const data=await r.json();if(!r.ok)throw Error(data.error);setBookings(items=>items.filter(item=>item.id!==b.id));}catch(e){setError(e.message||'Không thể hủy lịch.');}finally{setPending(null);}}
+ return <main><header><div><p className="eyebrow">WORKSPACE · ĐẶT PHÒNG</p><h1>Không gian cho mọi cuộc họp</h1></div><span>Xin chào, Nam</span></header><nav aria-label="Điều hướng"><button className={page==='rooms'?'active':''} onClick={()=>setPage('rooms')}>Phòng họp</button><button className={page==='bookings'?'active':''} onClick={()=>setPage('bookings')}>Lịch của tôi</button></nav><h2>{page==='rooms'?'Phòng họp':'Lịch của tôi'}</h2><p className="muted">{page==='rooms'?'Chọn không gian phù hợp và đặt phòng cho cuộc họp tiếp theo.':'Các lịch đặt phòng của Nam, sắp xếp theo ngày và giờ.'}</p>{loading&&<p role="status">Đang tải…</p>}{error&&<p role="alert">{error} <button onClick={()=>setRefresh(n=>n+1)}>Thử lại</button></p>}{!loading&&page==='rooms'&&<><div className="rooms">{rooms.map(r=><article key={r.id}><div className="icon">◈</div><h3>{r.name}</h3><p className="muted">Sức chứa {r.capacity} người</p><button onClick={()=>{setSelected(String(r.id));document.getElementById('booking')?.scrollIntoView({behavior:'smooth'});}}>Đặt phòng này</button></article>)}</div>{rooms.length>0&&<section id="booking"><h2>Đặt phòng họp</h2><BookingForm rooms={rooms} selectedRoom={selected}/></section>}</>}{!loading&&!error&&page==='bookings'&&(bookings.length?<div className="bookings">{bookings.map(b=><article key={b.id}><div><h3>{b.title}</h3><p>{b.room_name}</p><p className="muted">{b.date.split('-').reverse().join('/')} · {b.start_time} – {b.end_time}</p></div><button className="cancel" disabled={pending!==null} onClick={()=>cancel(b)}>{pending===b.id?'Đang hủy…':'Hủy lịch'}</button></article>)}</div>:<p className="empty">Bạn chưa có lịch đặt phòng nào.</p>)}</main>;
+}
+createRoot(document.getElementById('root')).render(<App/>);
